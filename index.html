@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Revelación de la Sorpresa 💙</title>
+<title>Tiempo Juntos</title>
 
 <style>
 *{
@@ -17,151 +17,158 @@ body{
     display:flex;
     justify-content:center;
     align-items:center;
-    overflow:hidden;
     font-family:'Segoe UI', sans-serif;
-    background:linear-gradient(-45deg,#7ec8ff,#9fd8ff,#bde7ff,#dff4ff);
-    background-size:400% 400%;
-    animation:fondo 12s ease infinite;
-}
-
-@keyframes fondo{
-    0%{background-position:0% 50%;}
-    50%{background-position:100% 50%;}
-    100%{background-position:0% 50%;}
+    background:linear-gradient(135deg,#0f172a,#1e293b,#334155);
+    color:white;
 }
 
 .contenedor{
     text-align:center;
-    padding:40px;
-    background:rgba(255,255,255,0.15);
-    border:1px solid rgba(255,255,255,0.3);
-    backdrop-filter:blur(15px);
-    border-radius:30px;
-    box-shadow:0 10px 40px rgba(0,0,0,.15);
-    z-index:2;
+    width:90%;
+    max-width:900px;
 }
 
 h1{
-    color:white;
     font-size:3rem;
-    margin-bottom:15px;
-    text-shadow:0 0 15px rgba(255,255,255,.5);
-    animation:latido 2s infinite;
-}
-
-.subtitulo{
-    color:white;
-    font-size:1.1rem;
-    margin-bottom:30px;
-    opacity:.95;
-}
-
-#contador{
-    color:white;
-    font-size:4rem;
-    font-weight:bold;
+    margin-bottom:50px;
+    font-weight:300;
     letter-spacing:3px;
-    text-shadow:0 0 20px rgba(255,255,255,.7);
 }
 
-@keyframes latido{
-    0%,100%{
-        transform:scale(1);
-    }
-    50%{
-        transform:scale(1.05);
-    }
+.contador{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+    gap:20px;
 }
 
-.corazon{
-    position:absolute;
-    color:white;
-    font-size:20px;
-    animation:flotar linear infinite;
-    opacity:.7;
+.bloque{
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:20px;
+    padding:25px 10px;
 }
 
-@keyframes flotar{
-    from{
-        transform:translateY(100vh);
-        opacity:0;
-    }
-    20%{
-        opacity:.8;
-    }
-    to{
-        transform:translateY(-120px);
-        opacity:0;
-    }
+.numero{
+    font-size:2.8rem;
+    font-weight:bold;
 }
 
-.final{
-    font-size:2rem !important;
-    line-height:1.5;
+.texto{
+    margin-top:10px;
+    opacity:.8;
+    font-size:.95rem;
+    text-transform:uppercase;
+    letter-spacing:2px;
+}
+
+@media(max-width:600px){
+    h1{
+        font-size:2rem;
+    }
+
+    .numero{
+        font-size:2rem;
+    }
 }
 </style>
 </head>
 <body>
 
 <div class="contenedor">
-    <h1>💙 Revelación de la Sorpresa 💙</h1>
-    <p class="subtitulo">
-        Cada segundo me acerca más al momento que preparé para ti
-    </p>
-    <div id="contador">00:00:00</div>
+    <h1>Tiempo Juntos</h1>
+
+    <div class="contador">
+
+        <div class="bloque">
+            <div class="numero" id="anios">0</div>
+            <div class="texto">Años</div>
+        </div>
+
+        <div class="bloque">
+            <div class="numero" id="meses">0</div>
+            <div class="texto">Meses</div>
+        </div>
+
+        <div class="bloque">
+            <div class="numero" id="dias">0</div>
+            <div class="texto">Días</div>
+        </div>
+
+        <div class="bloque">
+            <div class="numero" id="horas">0</div>
+            <div class="texto">Horas</div>
+        </div>
+
+        <div class="bloque">
+            <div class="numero" id="minutos">0</div>
+            <div class="texto">Minutos</div>
+        </div>
+
+        <div class="bloque">
+            <div class="numero" id="segundos">0</div>
+            <div class="texto">Segundos</div>
+        </div>
+
+    </div>
 </div>
 
 <script>
-function actualizarContador() {
+const inicio = new Date("2026-05-16T05:30:00");
+
+function actualizar() {
+
     const ahora = new Date();
 
-    let objetivo = new Date();
-    objetivo.setHours(5, 30, 0, 0);
+    let años = ahora.getFullYear() - inicio.getFullYear();
+    let meses = ahora.getMonth() - inicio.getMonth();
+    let dias = ahora.getDate() - inicio.getDate();
 
-    if (ahora >= objetivo) {
-        objetivo.setDate(objetivo.getDate() + 1);
+    let horas = ahora.getHours() - inicio.getHours();
+    let minutos = ahora.getMinutes() - inicio.getMinutes();
+    let segundos = ahora.getSeconds() - inicio.getSeconds();
+
+    if (segundos < 0) {
+        segundos += 60;
+        minutos--;
     }
 
-    const diferencia = objetivo - ahora;
-
-    if (diferencia <= 0) {
-        document.getElementById("contador").classList.add("final");
-        document.getElementById("contador").innerHTML =
-        "💙<br>La espera terminó<br>💙";
-        return;
+    if (minutos < 0) {
+        minutos += 60;
+        horas--;
     }
 
-    const horas = Math.floor(diferencia / (1000 * 60 * 60));
-    const minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
-    const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+    if (horas < 0) {
+        horas += 24;
+        dias--;
+    }
 
-    document.getElementById("contador").innerHTML =
-        `${String(horas).padStart(2,'0')}:` +
-        `${String(minutos).padStart(2,'0')}:` +
-        `${String(segundos).padStart(2,'0')}`;
+    if (dias < 0) {
+        const ultimoMes = new Date(
+            ahora.getFullYear(),
+            ahora.getMonth(),
+            0
+        ).getDate();
+
+        dias += ultimoMes;
+        meses--;
+    }
+
+    if (meses < 0) {
+        meses += 12;
+        años--;
+    }
+
+    document.getElementById("anios").textContent = años;
+    document.getElementById("meses").textContent = meses;
+    document.getElementById("dias").textContent = dias;
+    document.getElementById("horas").textContent = horas;
+    document.getElementById("minutos").textContent = minutos;
+    document.getElementById("segundos").textContent = segundos;
 }
 
-actualizarContador();
-setInterval(actualizarContador, 1000);
-
-// Corazones flotando
-function crearCorazon(){
-    const corazon = document.createElement("div");
-    corazon.classList.add("corazon");
-    corazon.innerHTML = "💙";
-
-    corazon.style.left = Math.random() * 100 + "vw";
-    corazon.style.animationDuration = (Math.random() * 5 + 5) + "s";
-    corazon.style.fontSize = (Math.random() * 20 + 15) + "px";
-
-    document.body.appendChild(corazon);
-
-    setTimeout(() => {
-        corazon.remove();
-    }, 10000);
-}
-
-setInterval(crearCorazon, 400);
+actualizar();
+setInterval(actualizar, 1000);
 </script>
 
 </body>
